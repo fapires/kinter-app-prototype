@@ -1,0 +1,159 @@
+/* Data Mapping Page Specific Styles */
+
+/* Data Table Component */
+.data-table-component {
+    width: 100%;
+}
+
+/* GL Select (Native) */
+.gl-select {
+    flex: 1;
+    min-width: 200px;
+    height: 36px;
+    padding: 0 36px 0 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.gl-select:focus {
+    outline: none;
+    border-color: #000;
+}
+
+.gl-select:hover {
+    border-color: #ccc;
+}
+
+/* Edit buttons */
+.edit-cancel-btn,
+.edit-save-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.edit-cancel-btn svg,
+.edit-save-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.edit-cancel-btn:hover {
+    background: #f5f5f5;
+}
+
+.edit-save-btn {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+}
+
+.edit-save-btn svg {
+    stroke: #fff;
+}
+
+.edit-save-btn:hover {
+    background: #333;
+}
+
+/* Edit Mapping Button */
+.edit-mapping-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.edit-mapping-btn svg {
+    width: 16px;
+    height: 16px;
+    color: #666;
+}
+
+.edit-mapping-btn:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+}
+
+.edit-mapping-btn:hover svg {
+    color: #000;
+}
+
+/* Button Tooltips - positioned below */
+.edit-mapping-btn::after,
+.edit-cancel-btn::after,
+.edit-save-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    background: #000;
+    color: #fff;
+    font-size: 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    margin-top: 6px;
+    z-index: 50;
+}
+
+.edit-mapping-btn:hover::after,
+.edit-cancel-btn:hover::after,
+.edit-save-btn:hover::after {
+    opacity: 1;
+}
+
+/* Save Mapping Modal */
+.save-mapping-modal {
+    max-width: 420px;
+    padding: 0;
+}
+
+.save-modal-content {
+    padding: 24px;
+}
+
+.save-modal-content h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.save-modal-content p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.save-modal-content p strong {
+    color: #000;
+}

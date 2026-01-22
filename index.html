@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Reconciliation - Kinter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="reconciliation.css">
+    <link rel="stylesheet" href="organization-settings.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <!-- Supernova: starburst with central core -->
+                    <circle cx="12" cy="12" r="4" fill="#000"/>
+                    <path d="M12 0L13 8L12 6L11 8L12 0Z" fill="#000"/>
+                    <path d="M12 24L13 16L12 18L11 16L12 24Z" fill="#000"/>
+                    <path d="M0 12L8 11L6 12L8 13L0 12Z" fill="#000"/>
+                    <path d="M24 12L16 11L18 12L16 13L24 12Z" fill="#000"/>
+                    <path d="M3.5 3.5L9 10L8 9L10 9L3.5 3.5Z" fill="#000"/>
+                    <path d="M20.5 20.5L15 14L16 15L14 15L20.5 20.5Z" fill="#000"/>
+                    <path d="M20.5 3.5L14 10L15 9L15 11L20.5 3.5Z" fill="#000"/>
+                    <path d="M3.5 20.5L10 14L9 15L9 13L3.5 20.5Z" fill="#000"/>
+                </svg>
+                <span class="logo-text">Supernova Inc.</span>
+            </div>
+            <span class="header-separator">/</span>
+            <div class="company-selector-wrapper" style="position: relative;">
+                <div class="company-selector">
+                    <svg class="company-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <!-- Interstellar: planet with orbital ring -->
+                        <circle cx="12" cy="12" r="5" fill="#000" stroke="none"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" stroke="#000" fill="none" transform="rotate(-20 12 12)"/>
+                        <circle cx="19" cy="9" r="1.5" fill="#000" stroke="none"/>
+                    </svg>
+                    <span>Interstellar Industries Inc.</span>
+                    <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+                <!-- Company Dropdown -->
+                <div class="company-dropdown" id="company-dropdown"></div>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" placeholder="Search or jump to...">
+                <span class="search-shortcut">⌘K</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="ask-kinter-btn">
+                <svg class="sparkle-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z"/>
+                </svg>
+                Ask Kinter
+            </button>
+            <div class="user-menu-wrapper">
+                <div class="user-avatar" id="user-avatar-btn">
+                    <img src="profile-pic.png" alt="User profile">
+                </div>
+                <div class="user-dropdown" id="user-dropdown">
+                    <div class="user-dropdown-header">
+                        <span class="user-dropdown-name">Jonathan Lee</span>
+                        <span class="user-dropdown-email">jonathan.lee@supernova.io</span>
+                    </div>
+                    <div class="user-dropdown-menu">
+                        <div class="user-dropdown-label">Settings</div>
+                        <div class="user-dropdown-item" data-action="organization">Organization</div>
+                        <div class="user-dropdown-item" data-action="my-profile">My Profile</div>
+                        <div class="user-dropdown-separator"></div>
+                        <div class="user-dropdown-item" data-action="logout">Log Out</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="recon-sidebar">
+            <div class="sidebar-header">
+                <h2>Reconciliations</h2>
+                <button class="period-selector" id="period-selector">
+                    <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span id="current-period">Dec 2025</span>
+                    <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="recon-nav">
+                <a href="#" class="recon-nav-item active" data-type="bank">
+                    <span class="nav-label">Bank Reconciliation</span>
+                    <span class="nav-percentage">90%</span>
+                    <div class="progress-ring" data-progress="90"></div>
+                </a>
+                <a href="#" class="recon-nav-item" data-type="receivable">
+                    <span class="nav-label">Accounts Receivable</span>
+                    <span class="nav-percentage">50%</span>
+                    <div class="progress-ring" data-progress="50"></div>
+                </a>
+                <a href="#" class="recon-nav-item" data-type="payable">
+                    <span class="nav-label">Accounts Payable</span>
+                    <span class="nav-percentage">100%</span>
+                    <div class="progress-ring" data-progress="100"></div>
+                </a>
+                <a href="#" class="recon-nav-item" data-type="inventory">
+                    <span class="nav-label">Inventory</span>
+                    <span class="nav-percentage">0%</span>
+                    <div class="progress-ring" data-progress="0"></div>
+                </a>
+                <a href="#" class="recon-nav-item" data-type="payroll">
+                    <span class="nav-label">Payroll</span>
+                    <span class="nav-percentage">0%</span>
+                    <div class="progress-ring" data-progress="0"></div>
+                </a>
+                <a href="#" class="recon-nav-item" data-type="credit-card">
+                    <span class="nav-label">Credit Card & Expense</span>
+                    <span class="nav-percentage">10%</span>
+                    <div class="progress-ring" data-progress="10"></div>
+                </a>
+                <a href="#" class="recon-nav-item" data-type="fixed-asset">
+                    <span class="nav-label">Fixed Asset</span>
+                    <span class="nav-percentage">0%</span>
+                    <div class="progress-ring" data-progress="0"></div>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="integrations.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                    Settings
+                </a>
+                <a href="#" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    Help & Support
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="recon-content">
+            <!-- Dashboard View -->
+            <div class="recon-dashboard" id="recon-dashboard">
+                <div class="dashboard-header">
+                    <h1>Bank Reconciliation</h1>
+                    <div class="dashboard-stats">
+                        <div class="stat-badge">
+                            <div class="progress-circle" data-progress="83.2">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="progress-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="progress-fill" stroke-dasharray="83.2, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                </svg>
+                            </div>
+                            <span class="stat-value">83.2%</span>
+                        </div>
+                        <div class="reviewer-avatars">
+                            <div class="avatar-stack">
+                                <img class="avatar" src="https://i.pravatar.cc/150?img=12" alt="Gregg Mojica">
+                                <img class="avatar" src="https://i.pravatar.cc/150?img=33" alt="Jonathan Lee">
+                                <img class="avatar" src="https://i.pravatar.cc/150?img=53" alt="Eduardo Souza">
+                                <img class="avatar" src="https://i.pravatar.cc/150?img=68" alt="Charles Kim">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <span class="card-label">Trial Balance</span>
+                        <span class="card-value">730,200.00</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-label">Rec. Balance</span>
+                        <span class="card-value">520,500.00</span>
+                    </div>
+                    <div class="summary-card variance negative">
+                        <span class="card-label">Variance $</span>
+                        <span class="card-value">209,700.00</span>
+                    </div>
+                    <div class="summary-card variance negative">
+                        <span class="card-label">Variance %</span>
+                        <span class="card-value">28.72%</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-label">Items Reconciled</span>
+                        <span class="card-value">1,220</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-label">Auto-Matched</span>
+                        <span class="card-value">83.2%</span>
+                    </div>
+                </div>
+
+                <div class="accounts-table-wrapper">
+                    <table class="accounts-table">
+                        <thead>
+                            <tr>
+                                <th>GL Account</th>
+                                <th>Trial Balance</th>
+                                <th>Rec. Balance</th>
+                                <th>Variance $</th>
+                                <th>Variance %</th>
+                                <th>Lines</th>
+                                <th>Auto-Matched</th>
+                                <th>Reviewer</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounts-table-body">
+                            <!-- Rows will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Detail View (hidden by default) -->
+            <div class="recon-detail" id="recon-detail" style="display: none;">
+                <div class="detail-header">
+                    <div class="breadcrumb">
+                        <a href="#" class="breadcrumb-link" id="back-to-dashboard">Dec 2025</a>
+                        <span class="breadcrumb-separator">></span>
+                        <span class="breadcrumb-current">Bank Reconciliation</span>
+                    </div>
+                    <div class="detail-status">
+                        <div class="progress-indicator">
+                            <div class="progress-circle small" data-progress="90">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="progress-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="progress-fill" stroke-dasharray="90, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                </svg>
+                            </div>
+                            <span id="detail-percentage">90%</span>
+                        </div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="profile-pic.png" alt="Reviewer">
+                            </div>
+                            <span id="detail-reviewer">Charles Kim</span>
+                        </div>
+                        <span class="status-badge in-progress" id="detail-status-badge">In Progress</span>
+                    </div>
+                </div>
+
+                <div class="detail-title-row">
+                    <div class="detail-title">
+                        <h1 id="detail-account-name">1040 Savings</h1>
+                        <a href="#" class="bank-statement-link" id="bank-statement-link">
+                            Bank Statement: <span id="bank-statement-name">Saving Dec-25.pdf</span>
+                        </a>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn-secondary" id="export-report-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Export Report
+                        </button>
+                        <button class="btn-primary" id="mark-complete-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Mark Complete
+                        </button>
+                        <button class="btn-icon" id="settings-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="detail-summary-cards">
+                    <div class="summary-card">
+                        <span class="card-label">Trial Balance</span>
+                        <span class="card-value" id="detail-trial-balance">210,000.00</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-label">Rec. Balance</span>
+                        <span class="card-value" id="detail-rec-balance">207,350.00</span>
+                    </div>
+                    <div class="summary-card variance" id="detail-variance-card">
+                        <span class="card-label">Variance $</span>
+                        <span class="card-value" id="detail-variance">2,650.00</span>
+                    </div>
+                    <div class="summary-card variance" id="detail-variance-pct-card">
+                        <span class="card-label">Variance %</span>
+                        <span class="card-value" id="detail-variance-pct">1.26%</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-label">Lines</span>
+                        <span class="card-value" id="detail-lines">120</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-label">Auto-Matched</span>
+                        <span class="card-value" id="detail-auto-matched">90%</span>
+                    </div>
+                </div>
+
+                <div class="detail-tabs">
+                    <button class="tab-btn active" data-tab="needs-review">
+                        Needs Review <span class="tab-count" id="needs-review-count">6</span>
+                    </button>
+                    <button class="tab-btn" data-tab="unmatched">
+                        Unmatched <span class="tab-count" id="unmatched-count">6</span>
+                    </button>
+                    <button class="tab-btn" data-tab="matched">
+                        Matched <span class="tab-count" id="matched-count">108</span>
+                    </button>
+                </div>
+
+                <div class="transactions-panel">
+                    <div class="panel-left">
+                        <div class="panel-header">
+                            <span class="panel-title">Bank Lines</span>
+                            <span class="panel-count" id="bank-lines-count"></span>
+                            <span class="panel-total" id="bank-lines-total">2,314.80</span>
+                        </div>
+                        <table class="transactions-table" id="bank-lines-table">
+                            <thead id="bank-lines-thead">
+                                <tr>
+                                    <th>Bank ID</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bank-lines-body">
+                                <!-- Bank lines will be generated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="panel-right">
+                        <div class="panel-header">
+                            <span class="panel-title">GL Entries</span>
+                            <span class="panel-count" id="gl-entries-count"></span>
+                            <span class="panel-total" id="gl-entries-total"></span>
+                        </div>
+                        <table class="transactions-table" id="gl-entries-table">
+                            <thead id="gl-entries-thead">
+                                <tr>
+                                    <th>Bank ID</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gl-entries-body">
+                                <!-- GL entries will be generated by JavaScript -->
+                            </tbody>
+                        </table>
+
+                        <!-- Match suggestion panel -->
+                        <div class="match-suggestion" id="match-suggestion" style="display: none;">
+                            <div class="suggestion-header">
+                                <span class="suggestion-title" id="suggestion-title">Why this matches</span>
+                                <span class="confidence-badge" id="confidence-badge">91% confidence</span>
+                            </div>
+                            <ul class="suggestion-reasons" id="suggestion-reasons">
+                                <li>Similar amount ($425.30 vs $400.00 - $25.30 difference)</li>
+                                <li>Same date (2025-08-02)</li>
+                                <li>Invoice number matches memo</li>
+                            </ul>
+                            <div class="suggestion-alert" id="suggestion-alert">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                                    <line x1="12" y1="9" x2="12" y2="13"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                                <div class="alert-content">
+                                    <strong>Short-pay detected</strong>
+                                    <p>Bank deposit is $25.30 less than invoice. Within auto-coding policy for discounts. A Credit Memo will be created to correct this when it's matched.</p>
+                                </div>
+                            </div>
+                            <div class="credit-memo-preview" id="credit-memo-preview">
+                                <h4>Proposed Credit Memo</h4>
+                                <div class="journal-entries" id="journal-entries">
+                                    <div class="journal-entry">
+                                        <span class="entry-type debit">Debit</span>
+                                        <select class="entry-account">
+                                            <option value="1040" selected>1040 Savings</option>
+                                            <option value="1010">1010 Operating</option>
+                                            <option value="1020">1020 Clearing</option>
+                                        </select>
+                                        <span class="entry-amount" id="entry-debit-1">425.30</span>
+                                    </div>
+                                    <div class="journal-entry">
+                                        <span class="entry-type debit">Debit</span>
+                                        <select class="entry-account highlight">
+                                            <option value="6220" selected>6220 Discounts Taken</option>
+                                            <option value="6210">6210 Sales Discounts</option>
+                                            <option value="6230">6230 Cash Discounts</option>
+                                        </select>
+                                        <span class="entry-amount" id="entry-debit-2">25.50</span>
+                                    </div>
+                                    <div class="journal-entry">
+                                        <span class="entry-type credit">Credit</span>
+                                        <select class="entry-account">
+                                            <option value="1200" selected>1200 Accounts Receivable</option>
+                                            <option value="1210">1210 Trade Receivables</option>
+                                            <option value="1220">1220 Other Receivables</option>
+                                        </select>
+                                        <span class="entry-amount" id="entry-credit-1">400.00</span>
+                                    </div>
+                                </div>
+                                <div class="memo-field">
+                                    <label>Memo</label>
+                                    <input type="text" class="memo-input" id="memo-input" value="Payment for Invoice #5023 - Acme Corp - $50 discount taken">
+                                </div>
+                            </div>
+                            <div class="suggestion-actions">
+                                <button class="btn-secondary" id="unmatch-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    Unmatch
+                                </button>
+                                <button class="btn-primary" id="match-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Match
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty state for no bank lines -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v2M12 16v2M6 12h2M16 12h2"/>
+                        </svg>
+                    </div>
+                    <h3>No bank lines yet</h3>
+                    <p>Connect to a bank account or upload your bank lines PDF to start reconciling.</p>
+                    <div class="empty-actions">
+                        <button class="btn-secondary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v2M12 16v2M6 12h2M16 12h2"/>
+                            </svg>
+                            Connect Bank Account
+                        </button>
+                        <button class="btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Upload Bank Statement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading state -->
+                <div class="loading-state" id="loading-state" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <h3>Kinter is reading and matching your lines...</h3>
+                    <p>It learns from your reconciliation data to enhance your workflow by speeding it up and offering insights for improvement.</p>
+                </div>
+
+                <!-- No pending matches state -->
+                <div class="no-pending-state" id="no-pending-state" style="display: none;">
+                    <div class="no-pending-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="16 10 11 15 8 12"/>
+                        </svg>
+                    </div>
+                    <h3>No pending matches</h3>
+                    <p>You already approved all pending transactions.</p>
+                </div>
+
+                <!-- Match selection footer -->
+                <div class="match-footer" id="match-footer" style="display: none;">
+                    <div class="match-summary">
+                        <span class="match-label">Difference:</span>
+                        <span class="match-difference" id="match-difference">0.00</span>
+                    </div>
+                    <div class="match-details">
+                        <span>Bank lines: <span id="selected-bank-total">91.35</span></span>
+                        <span>GL entries: <span id="selected-gl-total">83.35</span></span>
+                    </div>
+                    <button class="btn-primary" id="match-selection-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Match Selection
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mark Complete Modal -->
+    <div class="modal-overlay" id="mark-complete-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <h3>Mark Complete</h3>
+            </div>
+            <div class="modal-body">
+                <p>By completing this reconciliation, you ensure accurate financial reporting and compliance. You will need to re-open if you need to make adjustments.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="mark-complete-cancel">Cancel</button>
+                <button class="btn-primary" id="mark-complete-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Drawer -->
+    <div class="drawer-overlay" id="settings-drawer">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                    Settings
+                </h3>
+                <button class="drawer-close" id="drawer-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="drawer-body">
+                <div class="setting-group">
+                    <label>Bank Lines Source</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="bank-source" value="bank-account">
+                            <span>Bank Account</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="bank-source" value="statement-upload" checked>
+                            <span>Bank Statement Upload</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Bank Statement Upload</label>
+                    <div class="file-input">
+                        <input type="text" value="JP Morgan Saving Dec-25.pdf" readonly>
+                        <button class="btn-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Reviewer</label>
+                    <select class="setting-select">
+                        <option>Charles Kim</option>
+                        <option>Jonathan Lee</option>
+                        <option>Gregg Mojica</option>
+                        <option>Eduardo Souza</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Period Selector Dropdown -->
+    <div class="period-dropdown" id="period-dropdown">
+        <div class="period-option" data-month="7" data-year="2025">July <span>100%</span></div>
+        <div class="period-option" data-month="8" data-year="2025">August <span>100%</span></div>
+        <div class="period-option" data-month="9" data-year="2025">September <span>100%</span></div>
+        <div class="period-option" data-month="10" data-year="2025">October <span>100%</span></div>
+        <div class="period-option" data-month="11" data-year="2025">November <span>100%</span></div>
+        <div class="period-option selected" data-month="12" data-year="2025">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            December <span>90%</span>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span id="toast-message">Changes saved</span>
+        </div>
+    </div>
+
+    <!-- Organization Settings Modal -->
+    <div class="org-settings-overlay" id="org-settings-overlay">
+        <div class="org-settings-modal">
+            <div class="org-settings-header">
+                <button class="org-settings-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <span class="org-settings-title">Settings</span>
+            </div>
+            <div class="org-settings-body">
+                <div class="org-settings-sidebar">
+                    <button class="org-settings-nav-item active" data-tab="organization">Organization</button>
+                    <button class="org-settings-nav-item" data-tab="profile">My Profile</button>
+                </div>
+                <div class="org-settings-content">
+                    <!-- Content rendered by JavaScript -->
+                </div>
+            </div>
+            <div class="org-settings-footer">
+                <button class="org-settings-btn cancel">Cancel</button>
+                <button class="org-settings-btn save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Popup -->
+    <div class="delete-confirm-popup" id="delete-confirm-popup">
+        <h3 class="delete-confirm-title">Delete subsidiary company?</h3>
+        <p class="delete-confirm-message">Are you sure you want to delete this subsidiary? This action is going to delete all reconciliation data for this subsidiary.</p>
+        <label class="delete-confirm-label">Type "DELETE" to confirm</label>
+        <input type="text" class="delete-confirm-input" id="delete-confirm-input" placeholder="">
+        <div class="delete-confirm-actions">
+            <button class="delete-confirm-btn cancel">Cancel</button>
+            <button class="delete-confirm-btn confirm" id="delete-confirm-btn">Confirm</button>
+        </div>
+    </div>
+
+    <!-- Organization Settings Toast -->
+    <div class="org-settings-toast" id="org-settings-toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span>Organization Settings saved</span>
+    </div>
+
+    <script src="reconciliation.js"></script>
+    <script src="organization-settings.js"></script>
+</body>
+</html>

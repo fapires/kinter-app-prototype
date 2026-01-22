@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinter | Data Mapping</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="data-mapping.css">
+    <link rel="stylesheet" href="organization-settings.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="toast-message">Data Mapping saved</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="4" fill="#000"/>
+                    <path d="M12 0L13 8L12 6L11 8L12 0Z" fill="#000"/>
+                    <path d="M12 24L13 16L12 18L11 16L12 24Z" fill="#000"/>
+                    <path d="M0 12L8 11L6 12L8 13L0 12Z" fill="#000"/>
+                    <path d="M24 12L16 11L18 12L16 13L24 12Z" fill="#000"/>
+                    <path d="M3.5 3.5L9 10L8 9L10 9L3.5 3.5Z" fill="#000"/>
+                    <path d="M20.5 20.5L15 14L16 15L14 15L20.5 20.5Z" fill="#000"/>
+                    <path d="M20.5 3.5L14 10L15 9L15 11L20.5 3.5Z" fill="#000"/>
+                    <path d="M3.5 20.5L10 14L9 15L9 13L3.5 20.5Z" fill="#000"/>
+                </svg>
+                <span class="logo-text">Supernova Inc.</span>
+            </div>
+            <span class="header-separator">/</span>
+            <div class="company-selector-wrapper" style="position: relative;">
+                <div class="company-selector">
+                    <svg class="company-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="5" fill="#000" stroke="none"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" stroke="#000" fill="none" transform="rotate(-20 12 12)"/>
+                        <circle cx="19" cy="9" r="1.5" fill="#000" stroke="none"/>
+                    </svg>
+                    <span>Interstellar Industries Inc.</span>
+                    <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+                <!-- Company Dropdown -->
+                <div class="company-dropdown" id="company-dropdown"></div>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" placeholder="Search or jump to...">
+                <span class="search-shortcut">⌘K</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="ask-kinter-btn">
+                <svg class="sparkle-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z"/>
+                </svg>
+                Ask Kinter
+            </button>
+            <div class="user-avatar">
+                <img src="profile-pic.png" alt="User profile">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+                Reconciliations
+            </a>
+            <div class="sidebar-header">
+                <h2>Settings</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="integrations.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                    </svg>
+                    Integrations
+                </a>
+                <a href="data-mapping.html" class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 3H3v7h18V3zM21 14H3v7h18v-7z"/>
+                        <path d="M12 10v4"/>
+                    </svg>
+                    Data Mapping
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="page-content" id="data-mapping-page">
+                <div class="content-header">
+                    <h1>Data Mapping</h1>
+                </div>
+
+                <div class="mapping-card">
+                    <div class="data-table-component" id="mapping-table-component">
+                        <!-- Table will be rendered by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Save Mapping Confirmation Modal -->
+    <div class="modal-overlay" id="save-mapping-modal">
+        <div class="modal save-mapping-modal">
+            <div class="save-modal-content">
+                <h3>Save new data mapping?</h3>
+                <p>Are you sure you want to save this new data mapping? <strong>This new mapping will only affect non-completed reconciliations.</strong></p>
+                <div class="modal-actions">
+                    <button class="btn-cancel" id="save-mapping-cancel">Cancel</button>
+                    <button class="btn-primary" id="save-mapping-confirm">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Organization Settings Modal -->
+    <div class="org-settings-overlay" id="org-settings-overlay">
+        <div class="org-settings-modal">
+            <div class="org-settings-header">
+                <button class="org-settings-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <span class="org-settings-title">Settings</span>
+            </div>
+            <div class="org-settings-body">
+                <div class="org-settings-sidebar">
+                    <button class="org-settings-nav-item active" data-tab="organization">Organization</button>
+                    <button class="org-settings-nav-item" data-tab="profile">My Profile</button>
+                </div>
+                <div class="org-settings-content">
+                    <!-- Content rendered by JavaScript -->
+                </div>
+            </div>
+            <div class="org-settings-footer">
+                <button class="org-settings-btn cancel">Cancel</button>
+                <button class="org-settings-btn save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Popup -->
+    <div class="delete-confirm-popup" id="delete-confirm-popup">
+        <h3 class="delete-confirm-title">Delete subsidiary company?</h3>
+        <p class="delete-confirm-message">Are you sure you want to delete this subsidiary? This action is going to delete all reconciliation data for this subsidiary.</p>
+        <label class="delete-confirm-label">Type "DELETE" to confirm</label>
+        <input type="text" class="delete-confirm-input" id="delete-confirm-input" placeholder="">
+        <div class="delete-confirm-actions">
+            <button class="delete-confirm-btn cancel">Cancel</button>
+            <button class="delete-confirm-btn confirm" id="delete-confirm-btn">Confirm</button>
+        </div>
+    </div>
+
+    <!-- Organization Settings Toast -->
+    <div class="org-settings-toast" id="org-settings-toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span>Organization Settings saved</span>
+    </div>
+
+    <script src="data-mapping.js"></script>
+    <script src="organization-settings.js"></script>
+</body>
+</html>
